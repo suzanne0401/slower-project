@@ -1,0 +1,5 @@
+fastapi[standard]==0.120.4
+geopy==2.4.1
+ipykernel==7.1.0
+alembic==1.17.1
+googlemaps==4.10.0

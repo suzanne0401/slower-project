@@ -1,0 +1,805 @@
+/* src/App.css */
+
+/* --- Kluczowy layout aplikacji --- */
+.app-container {
+  max-width: 420px;
+  /* height: 100vh; */ /* Zastąpione przez 100% w index.css */
+  height: 100%; 
+  margin: 0 auto;
+  border-left: 1px solid #eee;
+  border-right: 1px solid #eee;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  position: relative; 
+  overflow: hidden; 
+}
+
+.view-container {
+  flex-grow: 1; 
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Mapa --- */
+.map-container {
+  width: 100%;
+  height: 100%;
+  position: absolute; 
+  top: 0;
+  left: 0;
+  z-index: 1; /* Mapa jest na samym dole */
+}
+
+/* --- Pasek wyszukiwania (Liquid Glass z ZIELONYM) --- */
+.search-bar-container {
+  position: absolute;
+  top: 68px; /* moved down to make room for header */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  display: flex;
+  align-items: center;
+  padding: 8px 15px;
+  border-radius: 25px;
+  /* DODANE ZIELONE TŁO */
+  background-color: rgba(220, 255, 220, 0.6); 
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 100; /* WAŻNE: Nad mapą */
+}
+
+.search-bar-container .search-icon {
+  color: #005a0044; /* Ciemny zielony */
+  margin-right: 10px;
+  font-size: 1.2em;
+}
+
+.search-bar-container input {
+  flex-grow: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 1em;
+  color: #000; /* Ciemny tekst */
+  padding: 0;
+}
+
+.search-bar-container input::placeholder {
+  color: rgba(0, 50, 0, 0.5); /* Ciemnozielony placeholder */
+}
+
+/* App header (small logo + title) */
+.app-header {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 150;
+  width: 90%;
+  display: flex;
+  justify-content: center;
+  pointer-events: none; /* keep clicks through unless inner allows */
+}
+.app-header-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.75);
+  padding: 6px 12px;
+  border-radius: 18px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  pointer-events: auto;
+}
+.app-header-icon { color: #28a745; font-size: 1.05em; }
+.app-header-title { font-weight: 700; color: #234; font-size: 1.05em; }
+
+/* Right-side vertical slide toggle */
+.right-slide-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 200;
+  width: 44px;
+  height: 64px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid rgba(0,0,0,0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  cursor: pointer;
+}
+.right-slide-toggle svg { color: #234; font-size: 1.1em; }
+
+
+/* --- Stylowanie przycisków zoom (POPRAWIONE OPACITY) --- */
+
+/* Kontener dla przycisków zoom (przesuwamy go na dół) */
+.leaflet-control-container .leaflet-top.leaflet-left {
+  top: auto;
+  /* Dostosuj 'bottom' aby pasowało do Twojego layoutu. 
+     To jest odległość od DOŁU kontenera mapy. */
+  bottom: 100px; 
+  left: 10px;
+  z-index: 401; /* Tuż nad mapą, ale pod bottom sheet */
+}
+
+/* Usuwamy domyślne tło i ramkę całego bloku zoom */
+.leaflet-control-zoom {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Stylowanie poszczególnych przycisków (+ / -) */
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+  /* ===== KLUCZOWA POPRAWKA ===== */
+  opacity: 1 !important; /* Wymuś pełną widoczność */
+  /* ============================ */
+  
+  background-color: rgba(220, 255, 220, 0.6) !important; /* Zielone tło */
+  backdrop-filter: blur(10px) !important;
+  border-radius: 10px !important;
+  color: #005a00 !important; /* Ciemnozielony symbol '+' lub '-' */
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1) !important;
+  font-size: 1.5em !important;
+  width: 38px !important;
+  height: 38px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  line-height: 1 !important;
+  margin: 5px 0 !important;
+}
+
+/* Musimy też być pewni, że sam link <a> w środku jest widoczny */
+.leaflet-control-zoom a {
+    text-decoration: none !important; 
+    color: inherit !important; /* Dziedziczy ciemnozielony kolor */
+    opacity: 1 !important; /* Wymuś pełną widoczność */
+}
+
+/* Style po najechaniu (te są OK) */
+.leaflet-control-zoom-in:hover,
+.leaflet-control-zoom-out:hover {
+  background-color: rgba(200, 255, 200, 0.8) !important;
+  color: #003a00 !important;
+}
+
+.leaflet-react-icon {
+  background: transparent;
+  border: none;
+}
+
+
+/* --- Bottom Sheet (Liquid Glass z ZIELONYM) --- */
+.bottom-sheet {
+  position: absolute;
+  /* Podnosimy bottom, dodajemy bezpieczny inset dla urządzeń z "notchem" */
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px)); /* zwiększony offset */
+  left: 50%;
+  transform: translateX(-50%) translateY(110%); /* ukryty poza widokiem */
+  width: 90%;
+  /* Zmniejszamy max-height o kilka pikseli, aby uniknąć przebić na małych ekranach */
+  max-height: calc(50% - 12px); 
+  /* DODANE ZIELONE TŁO */
+  background-color: rgba(220, 255, 220, 0.151); 
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.36s cubic-bezier(.22,.9,.32,1), opacity 0.36s ease-out, max-height 0.36s ease, height 0.36s ease, padding 0.36s ease;
+  padding: 20px;
+  box-sizing: border-box;
+  z-index: 500; /* Nad kontrolkami zoom */
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bottom-sheet.show {
+  /* Po pokazaniu — ustawiamy niewielkie przesunięcie w dół, aby był bliżej dolnej krawędzi na urządzeniach mobilnych */
+  transform: translateX(-50%) translateY(8px);
+  opacity: 1;
+  pointer-events: auto;
+  /* Dodatkowe zabezpieczenie: jeśli content jest bardzo wysoki, dopasuj maksymalną wysokość */
+  max-height: calc(100vh - (120px + env(safe-area-inset-bottom, 0px)));
+}
+
+.bottom-sheet .card-content { 
+  position: relative; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 10px; 
+}
+
+.bottom-sheet .close-bottom-sheet { 
+  position: absolute; 
+  top: 10px; /* Dostosowane do .sheet-header */
+  right: 10px; /* Dostosowane do .sheet-header */
+  background-color: rgba(255, 255, 255, 0.7); 
+  backdrop-filter: blur(10px); 
+  border: 1px solid rgba(255, 255, 255, 0.3); 
+  border-radius: 50%; 
+  width: 30px; 
+  height: 30px; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  font-size: 1em; 
+  color: #333; 
+  cursor: pointer; 
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+  transition: background-color 0.2s; 
+  z-index: 101; 
+}
+.bottom-sheet .close-bottom-sheet:hover { background-color: rgba(255, 255, 255, 0.9); }
+
+.bottom-sheet .card-address { font-size: 0.9em; color: #555; margin: 0; margin-bottom: 15px; }
+.bottom-sheet .eko-data-title { font-size: 1.1em; font-weight: bold; color: #28a745; margin: 0; margin-top: 10px; margin-bottom: 8px; }
+
+/* --- Minimizowalny Bottom Sheet --- */
+.bottom-sheet .sheet-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* padding: 6px 8px; */ /* Usunięte, aby zrobić miejsce dla przycisku */
+  margin-bottom: 8px;
+  position: relative; /* Potrzebne dla .close-bottom-sheet */
+  height: 36px;
+}
+
+.bottom-sheet .sheet-title {
+  flex: 1;
+  font-weight: 700;
+  color: #234; /* ciemny odcień dla tytułu */
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-left: 44px; /* Miejsce na przycisk minimalizacji */
+  text-align: center;
+  padding-right: 44px; /* Miejsce na przycisk X */
+}
+
+.minimize-toggle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  z-index: 102;
+}
+
+/* Widok zminimalizowany: pokaż tylko niewielki pasek */
+.bottom-sheet.minimized {
+  max-height: 76px;
+  height: 76px;
+  padding: 10px 14px; /* Mniejszy padding */
+  overflow: hidden; /* ukrywamy content */
+}
+
+.bottom-sheet.minimized .card-content {
+  display: none; /* ukrywamy zawartość gdy zminimalizowane */
+}
+
+/* Przesuwamy przycisk zamknięcia by nadal być widocznym w mini-widoku */
+.bottom-sheet.minimized .close-bottom-sheet {
+  top: 10px;
+  right: 10px;
+}
+.bottom-sheet.minimized .minimize-toggle {
+  top: 10px;
+  left: 14px;
+}
+
+
+/* === STYLOWANIE PRZYCISKÓW AKCJI (Primary / Secondary) === */
+
+/* Wspólna baza dla obu przycisków */
+.plan-route-button,
+.discover-points-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px; /* Odstęp między ikoną a tekstem */
+  width: 100%;
+  padding: 14px;
+  font-size: 1em;
+  font-weight: 600; /* Mocniejszy font dla akcji */
+  border-radius: 13px; /* Nasz "Apple-like" radius */
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease-out;
+  margin-top: 10px; /* Odstęp od sekcji EKO-danych */
+  box-sizing: border-box; /* Ważne dla 100% width */
+}
+
+/* --- ACTION ROW: place primary actions at top of bottom-sheet for better mobile visibility --- */
+.bottom-sheet .action-row {
+  /* position: absolute; */ /* Usunięte, powodowało problemy z .card-content */
+  /* top: 18px; */
+  /* left: 20px; */
+  /* right: 20px; */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 105; /* above sheet content */
+  margin-bottom: 10px; /* Odstęp od danych EKO */
+}
+
+/* Make sure content of card sits below the action row */
+/* .bottom-sheet .card-content {
+  padding-top: 86px; 
+} */
+/* Usunięte - nie jest już potrzebne gdy action-row jest w normalnym przepływie */
+
+
+/* On larger screens keep original flow (not absolute) */
+/* @media (min-width: 600px) {
+  .bottom-sheet .action-row {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    padding: 0;
+    z-index: auto;
+    flex-direction: column;
+  }
+  .bottom-sheet .card-content { padding-top: 0; }
+} */
+/* Powyższe nie jest już potrzebne */
+
+
+/* Additional safeguard: ensure button text/icons inherit visible color */
+.plan-route-button, .discover-points-button {
+  color: #ffffff; /* default white for CTA */
+}
+.discover-points-button { color: #28a745; }
+
+/* 1. GŁÓWNY PRZYCISK (CTA) - Planuj Trasę */
+.plan-route-button {
+  background-color: #28a745; /* Nasz główny zielony EKO */
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.plan-route-button:hover {
+  background-color: #218c3a; /* Ciemniejszy w hover */
+  box-shadow: 0 6px 15px rgba(40, 167, 69, 0.4);
+}
+
+/* Styl dla stanu ładowania */
+.plan-route-button:disabled {
+  background-color: #94d3a2; /* Wyblakły zielony */
+  color: #f0f0f0;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Ikona ładowania (FaSpinner) */
+.plan-route-button .loading {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 2. DRUGORZĘDNY PRZYCISK - Zielone Oazy */
+.discover-points-button {
+  /* Styl "Ghost" / "Outline" */
+  background-color: rgba(255, 255, 255, 0.4); /* Przezroczyste tło */
+  color: #28a745; /* Zielony tekst */
+  border: 1.5px solid #28a745;
+}
+
+.discover-points-button:hover {
+  background-color: rgba(40, 167, 69, 0.1); /* Lekkie zielone tło */
+}
+
+
+/* === STYLOWANIE WYBORU TRASY (APPLE-LIKE) === */
+
+/* Tytuł sekcji (np. "Wybierz trasę do: ...") */
+.routes-title {
+  font-size: 1.1em;
+  font-weight: 600; /* Semibold, jak w iOS */
+  color: #2c3e50;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  /* Subtelna linia oddzielająca */
+  border-bottom: 1px solid rgba(0, 80, 0, 0.1); 
+}
+
+/* Kontener na listę tras */
+.route-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Odstęp między przyciskami */
+  
+  /* Ograniczamy wysokość, gdyby było dużo tras */
+  max-height: 250px; 
+  overflow-y: auto;
+  /* Dodajemy trochę "oddechu" na dole */
+  padding-bottom: 5px;
+}
+
+/* GŁÓWNY PRZYCISK WYBORU TRASY */
+.route-option-button {
+  /* 1. Resetowanie i układ */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  
+  /* 2. Wygląd "Apple List Item" */
+  padding: 12px 15px;
+  border-radius: 13px; /* Bardzo "iOS-owe" zaokrąglenie */
+  
+  /* 3. Efekt "Wewnętrznego Szkła" */
+  /* Lekko jaśniejsze/bielsze tło niż główny panel "bottom-sheet" */
+  background-color: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  
+  /* 4. Płynne przejścia */
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Efekt najechania (dla desktopu) */
+.route-option-button:hover {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+/* === STAN AKTYWNY (NAJWAŻNIEJSZY) === */
+.route-option-button.active {
+  /* Używamy naszego głównego koloru EKO */
+  background-color: #28a745; 
+  color: #ffffff; /* Tekst staje się biały */
+  
+  /* Lekkie "wysunięcie" dla lepszego feedbacku */
+  transform: scale(1.02); 
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+  border-color: #28a745;
+}
+
+/* --- Style wewnętrznych elementów przycisku --- */
+
+.route-type {
+  display: flex;
+  align-items: center;
+  font-size: 1.05em;
+  font-weight: 600; /* Pogrubiony tekst typu trasy */
+}
+
+/* Celujemy w ikonę React (SVG) wewnątrz .route-type */
+.route-type > svg {
+  margin-right: 12px;
+  font-size: 1.5em; /* Większe, czytelne ikony */
+  min-width: 25px; /* Utrzymuje równe wyrównanie tekstu */
+  
+  /* Domyślnie kolor jest dziedziczony z inline style, co jest OK */
+}
+
+/* Informacja o emisji CO2 (drugorzędna) */
+.route-emissions {
+  font-size: 0.9em;
+  color: #555; /* Szary, drugorzędny tekst */
+  text-align: right;
+  white-space: nowrap; /* Zapobiega łamaniu linii */
+  font-weight: 500;
+}
+
+.route-emissions strong {
+  color: #333; /* Wyróżniamy samą liczbę */
+  font-weight: 700;
+}
+
+/* --- Poprawki dla stanu AKTYWNEGO --- */
+/* WAŻNE: Musimy nadpisać kolory, gdy przycisk jest aktywny, 
+   ponieważ w App.jsx ustawiasz je przez 'style={...}'! */
+
+.route-option-button.active .route-type,
+.route-option-button.active .route-emissions,
+.route-option-button.active .route-emissions strong {
+  /* Używamy !important, aby nadpisać inline style z JSX */
+  color: #ffffff !important; 
+}
+
+/* === STYLOWANIE BAR PLOTÓW EKO (dla Popupa i Bottom Sheet) === */
+
+/* Kontener na pojedynczy wskaźnik */
+.eko-bar-plot-container {
+  width: 100%;
+  margin-bottom: 8px; /* Odstęp między paskami */
+}
+
+/* Etykieta (Ikona + Nazwa + Wartość %) */
+.eko-bar-plot-label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+  font-size: 0.9em;
+  color: #333;
+}
+
+.eko-bar-plot-label b {
+  font-weight: 500;
+}
+
+.eko-bar-plot-label .eko-bar-plot-icon {
+  margin-right: 8px;
+  color: #777;
+  min-width: 14px;
+}
+
+/* Wartość procentowa (na końcu) */
+.eko-bar-plot-label .eko-bar-plot-value {
+  margin-left: auto; /* Przesuwa na prawo */
+  font-weight: 600;
+  color: #111;
+}
+
+/* Tło paska (szare) */
+.eko-bar-plot-bg {
+  width: 100%;
+  height: 8px;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  overflow: hidden; 
+}
+
+/* Wypełnienie paska (kolorowe) */
+.eko-bar-plot-fill {
+  width: var(--value, 0%); /* Czyta zmienną --value z JSX */
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease-out; /* Płynna animacja */
+}
+
+/* Styl dla danych tekstowych (np. Gęstość Zaludnienia) */
+.eko-text-data {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9em;
+  color: #333;
+  margin: 6px 0;
+}
+.eko-text-data svg {
+  color: #777;
+  min-width: 14px;
+}
+.eko-text-data b {
+  font-weight: 500;
+}
+.eko-text-data span {
+  margin-left: auto;
+  font-weight: 600;
+  color: #111;
+}
+
+/* === POPRAWKI dla EkoBarPlot === */
+.bottom-sheet .eko-data-container {
+  margin-top: 10px; /* Dodatkowy odstęp */
+}
+
+/* Ukrywa stare style <p> w Bottom Sheet */
+.bottom-sheet .eko-data-container > p {
+  display: none;
+}
+/* Pokazuje nowe style .eko-text-data w Bottom Sheet */
+.bottom-sheet .eko-data-container .eko-text-data {
+  display: flex;
+}
+
+/* Ukrywa stare style <p> w Popupie Oazy */
+.oasis-popup p {
+  display: none; 
+}
+/* Pokazuje nowe style .eko-text-data w Popupie Oazy */
+.oasis-popup .eko-text-data {
+  display: flex; 
+  font-size: 0.95em; /* Przywraca rozmiar z popupa */
+}
+
+
+/* === STYL DLA PRZYCISKU TRASY W POPUPIE === */
+
+.oasis-popup .popup-route-button {
+  /* 1. Układ i Reset */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px; /* Odstęp między ikoną a tekstem */
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  
+  /* 2. Wygląd "CTA Button" */
+  margin-top: 12px; /* Odstęp od listy danych EKO */
+  padding: 10px;
+  border-radius: 10px; /* Zaokrąglenie w stylu Apple */
+  
+  /* 3. Nasz główny kolor EKO */
+  background-color: #28a745; 
+  color: #ffffff;
+  
+  font-size: 0.95em;
+  font-weight: 600;
+  
+  /* 4. Cień i przejście */
+  box-shadow: 0 2px 6px rgba(40, 167, 69, 0.3);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.oasis-popup .popup-route-button:hover {
+  background-color: #218c3a; /* Ciemniejszy w hover */
+  transform: scale(1.03); /* Lekkie powiększenie */
+}
+
+/* === POPUP REJESTRACJI (Styl Apple Liquid Glass) === */
+
+.login-popup-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  /* 1. Tło: Ciemne, rozmywające tło (mapę) */
+  background-color: rgba(0, 0, 0, 0.4); 
+  backdrop-filter: blur(8px); /* Rozmywa to, co jest za overlayem */
+  
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.login-popup-content {
+  /* 2. Karta: Jasne, "oszronione szkło" unoszące się nad tłem */
+  background-color: rgba(255, 255, 255, 0.65); /* Jaśniejsze szkło */
+  backdrop-filter: blur(25px); /* Mocniejsze rozmycie dla samej karty */
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+
+  padding: 30px;
+  width: 100%;
+  max-width: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.login-popup-content h2 {
+  margin-top: 0;
+  color: #005a00; /* Nasz ciemny zielony EKO */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px; /* Odstęp między ikoną FaLeaf a tekstem */
+  font-size: 1.6em;
+}
+
+.login-popup-content p {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 1.05em;
+}
+
+.login-popup-content input {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 13px; /* Zaokrąglenie w stylu Apple */
+  
+  /* Wygląd "wewnętrznego szkła" dla inputu */
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05) inset;
+  
+  font-size: 1em;
+  color: #222;
+  margin-bottom: 20px;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.login-popup-content input::placeholder {
+  color: rgba(0, 50, 0, 0.5); /* Ciemnozielony placeholder */
+}
+
+.login-popup-content input:focus {
+  outline: none;
+  border-color: rgba(40, 167, 69, 0.5); /* Zielona ramka EKO */
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.15); /* Zewnętrzny "glow" */
+}
+
+.login-popup-content button {
+  /* Kopiujemy styl naszego głównego przycisku CTA */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px;
+  font-size: 1em;
+  font-weight: 600;
+  border-radius: 13px;
+  cursor: pointer;
+  border: none;
+  background-color: #28a745;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+  transition: all 0.2s ease-out;
+}
+
+.login-popup-content button:hover {
+  background-color: #218c3a;
+  box-shadow: 0 6px 15px rgba(40, 167, 69, 0.4);
+}
+
+.login-popup-content button:disabled {
+  background-color: #94d3a2;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Animacja spinnera (bez zmian) */
+.login-popup-content .loading {
+  animation: spin 1s linear infinite;
+}
+
+/* === STYL BŁĘDU DLA POPUPA REJESTRACJI === */
+
+.login-popup-content .popup-error {
+  width: 100%;
+  background-color: rgba(217, 48, 37, 0.1); /* Przezroczyste czerwone tło */
+  border: 1px solid rgba(217, 48, 37, 0.3);
+  color: #a91b10; /* Ciemnoczerwony tekst */
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.9em;
+  font-weight: 500;
+  
+  /* Ważne: Zastępuje domyślny 'margin-bottom' z <p> */
+  margin: 0 0 15px 0; 
+  box-sizing: border-box;
+}
+
+/* --- Style dla innych widoków (placeholdery) --- */
+.placeholder-view {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  font-size: 1.5em;
+  color: #666;
+  background-color: #f0f0f0;
+  text-align: center;
+}
